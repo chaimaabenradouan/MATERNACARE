@@ -1,0 +1,11 @@
+{
+  "name": "MaternaCare AI",
+  "short_name": "MaternaCare",
+  "description": "Le carnet vocal de suivi de grossesse.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7EEF2",
+  "theme_color": "#4A1738",
+  "lang": "fr",
+  "icons": []
+}
