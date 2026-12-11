@@ -6,11 +6,11 @@ export default defineConfig({
   server: {
     port: 3000,
     host: '0.0.0.0',
-    allowedHosts: ['mks5yfsrpt-46jkmjbaya-uk.a.run.app'],
+    allowedHosts: ['.a.run.app', '.manus.computer'],
   },
   preview: {
     port: 3000,
     host: '0.0.0.0',
-    allowedHosts: ['mks5yfsrpt-46jkmjbaya-uk.a.run.app'],
+    allowedHosts: ['.a.run.app', '.manus.computer'],
   },
 })
