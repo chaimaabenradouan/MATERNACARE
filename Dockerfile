@@ -10,4 +10,4 @@ RUN pnpm build
 
 ENV NODE_ENV=production
 EXPOSE 3000
-CMD ["sh", "-c", "pnpm exec vite preview --host 0.0.0.0 --port ${PORT:-3000}"]
+CMD ["sh", "-c", "node server.mjs"]

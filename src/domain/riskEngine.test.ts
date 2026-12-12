@@ -15,7 +15,7 @@ describe('risk engine', () => {
   it('marks a single symptom amber', () => {
     const result = evaluateRisk({ systolic: 122, diastolic: 78, headache: true, movements: 12 })
     expect(result.level).toBe('amber')
-    expect(result.reasons).toContain('Céphalée signalée')
+    expect(result.reasons).toContain('risk.headache')
   })
 
   it('detects an early three-day rise before threshold', () => {
@@ -27,6 +27,6 @@ describe('risk engine', () => {
   it('keeps reassuring readings green', () => {
     const result = evaluateRisk({ systolic: 119, diastolic: 75, movements: 13 })
     expect(result.level).toBe('green')
-    expect(result.reasons[0]).toMatch(/rassurants/)
+    expect(result.reasons[0]).toBe('risk.reassuring')
   })
 })

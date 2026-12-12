@@ -4,6 +4,7 @@ export interface CheckIn {
   id: string
   date: string
   dayLabel: string
+  dayOffset: number
   gestationalWeek: number
   systolic: number
   diastolic: number
@@ -22,13 +23,13 @@ export interface Patient {
   village: string
   gestationalWeek: number
   dueDate: string
-  distance: string
+  distanceKm: number
   phone: string
   initials: string
   accent: string
   lastSeen: string
   checkins: CheckIn[]
-  note: string
+  noteKey: string
 }
 
 export interface EmergencyPlan {
@@ -55,7 +56,8 @@ function buildHistory(seed: number, week: number, baseSystolic: number): CheckIn
     return {
       id: `checkin-${seed}-${index}`,
       date: `2026-12-${String(10 - (20 - index)).padStart(2, '0')}`,
-      dayLabel: index === 20 ? "Aujourd’hui" : `J-${20 - index}`,
+      dayLabel: index === 20 ? 'common.today' : 'common.daysAgo',
+      dayOffset: 20 - index,
       gestationalWeek: week - Math.floor((20 - index) / 7),
       systolic,
       diastolic,
@@ -82,29 +84,29 @@ export const patients: Patient[] = names.map((name, index) => {
     village: villages[index % villages.length],
     gestationalWeek: week,
     dueDate: `2027-${String(1 + (index % 3)).padStart(2, '0')}-${String(8 + index).padStart(2, '0')}`,
-    distance: `${4 + (index * 7) % 32} km`,
+    distanceKm: 4 + (index * 7) % 32,
     phone: `+212 6 4${String(index).padStart(2, '0')} 18 2${index} 4${index}`,
     initials: name.split(' ').map((part) => part[0]).slice(0, 2).join(''),
     accent: accents[index % accents.length],
     lastSeen: index === 0 ? 'il y a 12 min' : `${index + 1} h`,
     checkins,
-    note: index === 0 ? 'Prévenir doucement : tension en hausse sur les trois derniers relevés.' : 'Suivi régulier, prochaine visite à confirmer.',
+    noteKey: index === 0 ? 'demo.noteFatima' : 'demo.noteRegular',
   }
 })
 
 export const emergencyPlan: EmergencyPlan = {
   driver: 'Youssef, chauffeur relais',
   driverPhone: '+212 6 61 22 74 10',
-  center: 'Centre de santé Sidi Bouzid',
+  center: 'emergency.centerName',
   distance: '18 km · environ 27 min',
   familyCircle: 'Maman Zahra + Hamid',
 }
 
 export const audioCapsule = {
-  title: 'Une minute avec Lalla',
-  topic: 'Les signes à écouter cette semaine',
-  duration: '01:04',
-  language: 'Darija · 3e trimestre',
+  title: 'home.capsuleTitle',
+  topic: 'home.capsuleTopic',
+  duration: 'home.capsuleDuration',
+  language: 'home.capsuleLanguage',
 }
 
 export const villageOptions = ['Tous les villages', ...villages]

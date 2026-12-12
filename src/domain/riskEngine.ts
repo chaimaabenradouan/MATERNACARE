@@ -32,14 +32,14 @@ export function evaluateRisk(input: RiskInput): RiskResult {
   const redBySymptoms = Boolean(input.bleeding) || Boolean(input.headache && input.blurredVision)
   const trendAlert = hasRisingThreeDayTrend(input.previousReadings ?? [])
 
-  if (redByPressure) reasons.push('Tension très élevée')
-  if (input.bleeding) reasons.push('Saignement signalé')
-  if (input.headache && input.blurredVision) reasons.push('Céphalée avec vision trouble')
-  if (input.headache && !input.blurredVision) reasons.push('Céphalée signalée')
-  if (input.blurredVision && !input.headache) reasons.push('Vision trouble signalée')
-  if (typeof input.movements === 'number' && input.movements < 10) reasons.push('Moins de 10 mouvements')
-  if (input.systolic >= 140 || input.diastolic >= 90) reasons.push('Tension au-dessus de 140/90')
-  if (trendAlert) reasons.push('Tendance à la hausse depuis 3 jours')
+  if (redByPressure) reasons.push('risk.veryHighPressure')
+  if (input.bleeding) reasons.push('risk.bleeding')
+  if (input.headache && input.blurredVision) reasons.push('risk.headacheBlurred')
+  if (input.headache && !input.blurredVision) reasons.push('risk.headache')
+  if (input.blurredVision && !input.headache) reasons.push('risk.blurredVision')
+  if (typeof input.movements === 'number' && input.movements < 10) reasons.push('risk.fewMovements')
+  if (input.systolic >= 140 || input.diastolic >= 90) reasons.push('risk.highPressure')
+  if (trendAlert) reasons.push('risk.risingTrend')
 
   if (redByPressure || redBySymptoms) {
     return { level: 'red', score: 94, reasons, trendAlert }
@@ -50,5 +50,5 @@ export function evaluateRisk(input: RiskInput): RiskResult {
     return { level: 'amber', score: trendAlert && input.systolic < 140 ? 61 : 72, reasons, trendAlert }
   }
 
-  return { level: 'green', score: 18, reasons: ['Les repères du jour sont rassurants'], trendAlert: false }
+  return { level: 'green', score: 18, reasons: ['risk.reassuring'], trendAlert: false }
 }
